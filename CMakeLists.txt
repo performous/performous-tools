@@ -97,5 +97,14 @@ else()
 	install(TARGETS ${targets} DESTINATION bin)
 endif()
 
+# Man pages, moved here from the Performous repository; installed only for the tools that are built
+if(UNIX)
+	foreach(target ${targets})
+		if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/man/${target}.1")
+			install(FILES "man/${target}.1" DESTINATION share/man/man1)
+		endif()
+	endforeach()
+endif()
+
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/config.cmake.hh" "${CMAKE_CURRENT_BINARY_DIR}/config.hh" @ONLY)
 include_directories("${CMAKE_CURRENT_BINARY_DIR}")
